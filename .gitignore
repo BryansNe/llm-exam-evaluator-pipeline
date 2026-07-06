@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment files (NUNCA versionar claves)
+.env
+.env.local
+.env.production
+.env.prod
+
+# Datos de entrada — NUNCA versionar datos reales (estudiantes, notas, escaneos).
+# Se versiona solo la estructura de carpetas y los README/.gitkeep.
+data/**
+!data/**/
+!data/README.md
+!data/**/README.md
+!data/**/.gitkeep
+
+# Resultados de las corridas — se versiona solo la estructura.
+results/**
+!results/**/
+!results/README.md
+!results/**/.gitkeep
+
+# Otros datos pesados / sensibles
+*.sqlite3
+*.db
+media/
+uploads/
+*.pkl
+*.parquet
+_backup_pre_reprice_*/
+
+# Editor / SO
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/

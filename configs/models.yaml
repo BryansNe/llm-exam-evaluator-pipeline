@@ -1,0 +1,308 @@
+# =====================================================================
+# evaluaLLM-core — catálogo de modelos LLM disponibles
+# =====================================================================
+# Reemplaza la tabla `tasks_llmmodel` del repo original (Django).
+# Se carga vía src.configs.load_models_yaml() o se expande según necesidad.
+#
+# Campos (corresponden uno-a-uno con src/models.py:LLMModel):
+#   - provider: "google" | "openai" | "anthropic"
+#   - model_id: identificador del modelo en el API del proveedor
+#   - description: texto libre
+#   - is_thinking_model: bool (habilita el modo extended thinking / reasoning)
+#   - available_reasoning_efforts: lista de niveles (low/medium/high u otros)
+#   - is_legacy: bool — true para identificadores históricos importados
+#   - supports_images: bool
+#   - supports_audio: bool
+# =====================================================================
+
+models:
+  # --- Anthropic ---
+  - provider: anthropic
+    model_id: claude-opus-4-7
+    description: "Claude Opus 4.7 (current flagship)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  - provider: anthropic
+    model_id: claude-sonnet-4-6
+    description: "Claude Sonnet 4.6."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  - provider: anthropic
+    model_id: claude-haiku-4-5-20251001
+    description: "Claude Haiku 4.5 — rápido y económico."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  # =====================================================================
+  # OpenAI — catálogo VERIFICADO 2026-05-17 vs developers.openai.com
+  # Cross-check: PDF "Modelos OpenAI: Comparativa Detallada (Mayo 2026)".
+  #
+  # Modelos retirados el 2026-02-13: gpt-4o*, gpt-4.1*, gpt-5 (Instant/Thinking).
+  # Modelos sustituidos por la nueva línea: o1*, o3-mini, gpt-5-mini, gpt-5-nano.
+  # Conservados con is_legacy: true sólo para retro-cálculo de logs históricos.
+  # =====================================================================
+
+  # --- OpenAI - Frontera Omnimodal (GPT-5.5; ctx 1.05M) -----------------
+  - provider: openai
+    model_id: gpt-5.5
+    description: "GPT-5.5 omnimodal nativo (texto+imagen+audio+video); ctx 1.05M; OSWorld-Verified 78.7%."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  - provider: openai
+    model_id: gpt-5.5-pro
+    description: "GPT-5.5 Pro (mitigación máxima de errores absolutos; uso quirúrgico)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  # --- OpenAI - Producción y Eficiencia (GPT-5.4) -----------------------
+  - provider: openai
+    model_id: gpt-5.4
+    description: "GPT-5.4 texto+visión; ctx 1.05M; MMMU-Pro 81.2% (vs Gemini 3.1 Pro 81.0%)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-5.4-pro
+    description: "GPT-5.4 Pro variante analítica (12× más caro en entrada que el estándar)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-5.4-mini
+    description: "GPT-5.4 mini texto+visión; ctx 400k; MMMU-Pro 76.6% (78.0% con Python tools)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-5.4-nano
+    description: "GPT-5.4 nano clasificación/triaje/enrutamiento; ctx 400k (sustituye a gpt-4.1-nano)."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    supports_images: true
+    supports_audio: false
+
+  # --- OpenAI - Razonamiento Profundo (serie o; ctx 200k) ---------------
+  - provider: openai
+    model_id: o3
+    description: "o3 reasoning STEM (RL en inferencia); ctx 200k; cutoff Jun 2024."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: o3-pro
+    description: "o3-pro investigación profunda (Responses API + background mode)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: o4-mini
+    description: "o4-mini lógica eficiente; ctx 200k; ~66% más barato que gpt-5.4."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: false
+
+  # --- OpenAI - Codex (especializado en código) -------------------------
+  - provider: openai
+    model_id: gpt-5.3-codex
+    description: "GPT-5.3 Codex ingeniería de software (búsqueda indexada de repositorios); ctx 128k."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: false
+    supports_audio: false
+
+  # --- OpenAI - LEGACY (retirados/sustituidos antes/durante 2026) -------
+  - provider: openai
+    model_id: gpt-4o
+    description: "[DEPRECADO 2026-02-13] GPT-4o multimodal; sustituido por gpt-5.4."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: true
+
+  - provider: openai
+    model_id: gpt-4o-mini
+    description: "[DEPRECADO 2026-02-13] GPT-4o mini; sustituido por gpt-5.4-mini."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-4.1
+    description: "[DEPRECADO 2026-02-13] GPT-4.1; sustituido por gpt-5.4."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-4.1-mini
+    description: "[DEPRECADO 2026-02-13] GPT-4.1 mini; sustituido por gpt-5.4-mini."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-4.1-nano
+    description: "[DEPRECADO 2026-02-13] GPT-4.1 nano; sustituido por gpt-5.4-nano."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-5
+    description: "[DEPRECADO 2026-02-13] GPT-5 (Instant/Thinking); sustituido por gpt-5.5."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-5-mini
+    description: "[DEPRECADO] GPT-5 mini; sustituido por gpt-5.4-mini."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: gpt-5-nano
+    description: "[DEPRECADO] GPT-5 nano; sustituido por gpt-5.4-nano."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: o1
+    description: "[DEPRECADO] o1 reasoning; sustituido por o3."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    is_legacy: true
+    supports_images: true
+    supports_audio: false
+
+  - provider: openai
+    model_id: o1-mini
+    description: "[DEPRECADO] o1-mini; sustituido por o4-mini."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    is_legacy: true
+    supports_images: false
+    supports_audio: false
+
+  - provider: openai
+    model_id: o3-mini
+    description: "[DEPRECADO] o3-mini; sustituido por o4-mini."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    is_legacy: true
+    supports_images: false
+    supports_audio: false
+
+  # --- Google Gemini ---
+  - provider: google
+    model_id: gemini-2.5-pro
+    description: "Gemini 2.5 Pro (multimodal + thinking)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  - provider: google
+    model_id: gemini-2.5-flash
+    description: "Gemini 2.5 Flash (rápido)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  - provider: google
+    model_id: gemini-2.5-flash-lite
+    description: "Gemini 2.5 Flash-Lite (ultra-barato)."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    supports_images: true
+    supports_audio: false
+
+  - provider: google
+    model_id: gemini-3-flash-preview
+    description: "Gemini 3 Flash Preview."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  - provider: google
+    model_id: gemini-3-flash
+    description: "Gemini 3 Flash (versión estable, mismo rate que el -preview)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  - provider: google
+    model_id: gemini-3.1-flash-lite
+    description: "Gemini 3.1 Flash-Lite (rápido y económico)."
+    is_thinking_model: false
+    available_reasoning_efforts: []
+    supports_images: true
+    supports_audio: true
+
+  - provider: google
+    model_id: gemini-3.5-flash
+    description: "Gemini 3.5 Flash (GA 2026-05-19, Google I/O 2026). Thinking dinámico automático: no requiere reasoning_effort explícito."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  - provider: google
+    model_id: gemini-3-pro
+    description: "Gemini 3 Pro (variante estable; alias del -preview al 2026-05-11)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
+
+  - provider: google
+    model_id: gemini-3.1-pro-preview
+    description: "Gemini 3.1 Pro Preview (multimodal + thinking-only; usado para 7 transcripciones del Test 3)."
+    is_thinking_model: true
+    available_reasoning_efforts: [low, medium, high]
+    supports_images: true
+    supports_audio: true
