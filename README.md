@@ -1,4 +1,4 @@
-# evaluaLLM-core
+# LLM-EXAM-EVALUATOR
 
 Pipeline en Python para **transcribir y evaluar evaluaciones académicas
 manuscritas con modelos de lenguaje grandes (LLMs)**, y
